@@ -1,0 +1,138 @@
+{
+  "note": "All users who visited in the 28 days before the snapshot.",
+  "label": "dropped_off = no visit in the next 28 days",
+  "train_users": 89477,
+  "test_users": 88841,
+  "train_drop_rate": 0.2664,
+  "test_drop_rate": 0.2626,
+  "feature_set_comparison": {
+    "Comments only": {
+      "roc_auc": 0.6017,
+      "pr_auc": 0.3307
+    },
+    "Visits only": {
+      "roc_auc": 0.8696,
+      "pr_auc": 0.7347
+    },
+    "Visits + views + votes": {
+      "roc_auc": 0.8713,
+      "pr_auc": 0.7402
+    },
+    "All signals": {
+      "roc_auc": 0.8793,
+      "pr_auc": 0.7577
+    },
+    "All signals (logistic regression)": {
+      "roc_auc": 0.8652,
+      "pr_auc": 0.724
+    }
+  },
+  "by_tier": {
+    "Creator": {
+      "users": 4053,
+      "drop_rate": 0.0777,
+      "auc_all_signals": 0.9616,
+      "auc_comments_only": 0.9049
+    },
+    "Commenter": {
+      "users": 15409,
+      "drop_rate": 0.2199,
+      "auc_all_signals": 0.9274,
+      "auc_comments_only": 0.8247
+    },
+    "Voter": {
+      "users": 29460,
+      "drop_rate": 0.2288,
+      "auc_all_signals": 0.8756,
+      "auc_comments_only": 0.5082
+    },
+    "Lurker": {
+      "users": 39919,
+      "drop_rate": 0.3228,
+      "auc_all_signals": 0.8457,
+      "auc_comments_only": 0.5049
+    }
+  },
+  "segments": [
+    {
+      "segment": "Contributors",
+      "users": 3991,
+      "median_visit_days_28d": 17.0,
+      "median_days_since_last_visit": 0.0,
+      "median_views_per_session": 14.2963,
+      "median_votes_per_view": 0.0649,
+      "avg_comments_28d": 38.9055,
+      "drop_off_rate": 0.0654,
+      "share_of_users": 0.0449
+    },
+    {
+      "segment": "Engaged regulars",
+      "users": 11950,
+      "median_visit_days_28d": 11.0,
+      "median_days_since_last_visit": 1.0,
+      "median_views_per_session": 13.4641,
+      "median_votes_per_view": 0.1759,
+      "avg_comments_28d": 12.8768,
+      "drop_off_rate": 0.0841,
+      "share_of_users": 0.1345
+    },
+    {
+      "segment": "Casual readers",
+      "users": 51433,
+      "median_visit_days_28d": 5.0,
+      "median_days_since_last_visit": 2.0,
+      "median_views_per_session": 11.3333,
+      "median_votes_per_view": 0.0,
+      "avg_comments_28d": 0.2365,
+      "drop_off_rate": 0.1503,
+      "share_of_users": 0.5789
+    },
+    {
+      "segment": "Fading users",
+      "users": 21467,
+      "median_visit_days_28d": 2.0,
+      "median_days_since_last_visit": 16.0,
+      "median_views_per_session": 10.0,
+      "median_votes_per_view": 0.0,
+      "avg_comments_28d": 0.1209,
+      "drop_off_rate": 0.6678,
+      "share_of_users": 0.2416
+    }
+  ],
+  "top_decile_drop_rate": 0.8841,
+  "bottom_decile_drop_rate": 0.0048,
+  "top_drivers": [
+    {
+      "feature": "days_since_last_visit",
+      "mean_abs_shap": 0.9625
+    },
+    {
+      "feature": "visit_days_7d",
+      "mean_abs_shap": 0.4105
+    },
+    {
+      "feature": "visit_days_28d",
+      "mean_abs_shap": 0.3005
+    },
+    {
+      "feature": "visit_trend_14d",
+      "mean_abs_shap": 0.1907
+    },
+    {
+      "feature": "days_since_last_comment",
+      "mean_abs_shap": 0.1447
+    },
+    {
+      "feature": "comments_56d",
+      "mean_abs_shap": 0.137
+    },
+    {
+      "feature": "post_views_28d",
+      "mean_abs_shap": 0.1349
+    },
+    {
+      "feature": "views_per_session",
+      "mean_abs_shap": 0.1204
+    }
+  ]
+}

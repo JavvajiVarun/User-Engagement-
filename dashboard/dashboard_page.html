@@ -1,0 +1,342 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.rd{font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.rd h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 var(--cds-gap-sm)}
+.rd h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.rd .lead{margin:0 0 var(--cds-gap-sm);max-width:70ch}
+.rd .note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 var(--cds-gap-lg);max-width:80ch}
+.rd .sub{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 var(--cds-gap-md)}
+.rd .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md);margin-bottom:var(--cds-gap-lg)}
+.rd .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.rd .kpi b{display:block;font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;min-height:1.2em}
+.rd .kpi span{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.rd .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--cds-gap-md);margin-bottom:var(--cds-gap-md)}
+.rd .wide{grid-column:1/-1}
+.rd .chart{position:relative;min-height:240px}
+.rd .chart svg{display:block;width:100%}
+.rd .chart text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.rd .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 8px;font-size:var(--cds-font-size-caption);white-space:nowrap}
+.rd .legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);font-size:var(--cds-font-size-caption);margin-bottom:var(--cds-gap-sm)}
+.rd .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.rd .bars{display:grid;gap:8px;min-height:120px}
+.rd .bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:var(--cds-font-size-caption)}
+.rd .track{background:var(--cds-chart-grid);border-radius:3px;height:14px;position:relative;overflow:hidden}
+.rd .fill{height:100%;border-radius:3px}
+.rd .val{font-variant-numeric:tabular-nums;min-width:4.5em;text-align:right}
+.rd .scroll{overflow-x:auto}
+.rd table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.rd th,.rd td{padding:5px 6px;text-align:right;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.rd th:first-child,.rd td:first-child{text-align:left}
+.rd .heat td{border:2px solid var(--color-panel);text-align:center}
+.rd .filters{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);margin-bottom:var(--cds-gap-sm)}
+.rd .stack{display:flex;height:22px;border-radius:3px;overflow:hidden}
+.rd .stack div{height:100%}
+.rd .err{color:var(--color-bad);font-size:var(--cds-font-size-caption)}
+</style>
+
+<div class="rd">
+  <h1 id="title">Reddit user engagement and drop-off</h1>
+  <p class="lead" id="headline">A typical user visits about <b data-draw="kpi" data-source="kpi" data-field="stickiness_pct" data-row="0">—</b>% of days, but only <b data-draw="kpi" data-source="kpi" data-field="comment_share_pct" data-row="0">—</b>% of daily visitors comment. The drop-off model ranks users with AUC <b data-draw="auc" data-source="feature_sets" data-field="roc_auc" data-where="features=All signals">—</b>, and <b data-draw="topdec" data-source="deciles" data-field="drop_off_pct" data-where="risk_decile=1">—</b>% of its riskiest tenth stopped visiting.</p>
+  <p class="note" id="data-note">Mar–Jun 2008. Comments are Reddit's public comments; visits, views, votes given, posts and lurkers are simulated around them, so those figures show the method rather than official Reddit numbers.</p>
+
+  <div class="kpis" id="kpis">
+    <div class="card kpi" id="kpi-dau" data-embeddable><b class="dash-skeleton" data-draw="kpi" data-source="kpi" data-field="avg_dau" data-row="0">—</b><span>Daily active users (avg)</span></div>
+    <div class="card kpi" id="kpi-mau" data-embeddable><b class="dash-skeleton" data-draw="kpi" data-source="kpi" data-field="avg_mau" data-row="0">—</b><span>Monthly active users (28-day, avg)</span></div>
+    <div class="card kpi" id="kpi-stick" data-embeddable><b class="dash-skeleton" data-draw="kpi" data-source="kpi" data-field="stickiness_pct" data-row="0">—</b><span>Stickiness, DAU ÷ MAU (%)</span></div>
+    <div class="card kpi" id="kpi-comment" data-embeddable><b class="dash-skeleton" data-draw="kpi" data-source="kpi" data-field="comment_share_pct" data-row="0">—</b><span>Daily visitors who comment (%)</span></div>
+    <div class="card kpi" id="kpi-auc" data-embeddable><b class="dash-skeleton" data-draw="auc" data-source="feature_sets" data-field="roc_auc" data-where="features=All signals">—</b><span>Drop-off model ROC-AUC</span></div>
+  </div>
+
+  <div class="grid">
+    <div class="card wide" id="dau-card" data-embeddable>
+      <h2>Daily active users by definition</h2>
+      <p class="sub">Visiting, voting, commenting and posting each day. Visitors outnumber commenters about five to one.</p>
+      <div class="legend" id="dau-legend"><span><i data-c="0"></i>Visited</span><span><i data-c="1"></i>Voted</span><span><i data-c="2"></i>Commented</span><span><i data-c="3"></i>Posted</span></div>
+      <div class="chart dash-skeleton" id="dau-chart" data-draw="dau" data-source="daily"></div>
+    </div>
+
+    <div class="card wide" id="cohort-card" data-embeddable>
+      <h2>Weekly cohort retention</h2>
+      <p class="sub">Share of each week's new users who visit again N weeks after their first visit.</p>
+      <div class="scroll"><table class="heat" id="cohort-table"><thead><tr><th>Cohort (users)</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody class="dash-skeleton" data-draw="cohorts" data-source="cohorts"></tbody></table></div>
+    </div>
+
+    <div class="card" id="tiers-card" data-embeddable>
+      <h2>Monthly user tiers</h2>
+      <p class="sub">Each user's deepest action that month: posted, commented, voted, or only visited.</p>
+      <div class="legend"><span><i data-c="3"></i>Creator</span><span><i data-c="2"></i>Commenter</span><span><i data-c="1"></i>Voter</span><span><i data-c="0"></i>Lurker</span></div>
+      <div class="bars dash-skeleton" id="tier-mix" data-draw="tiermix" data-source="tier_mix"></div>
+    </div>
+
+    <div class="card" id="moves-card" data-embeddable>
+      <h2>Where users go next month</h2>
+      <p class="sub">Rows: tier this month. Columns: tier next month (average of Apr→May and May→Jun).</p>
+      <div class="scroll"><table id="moves-table"><thead><tr><th>From</th><th>Creator</th><th>Commenter</th><th>Voter</th><th>Lurker</th><th>Inactive</th></tr></thead><tbody class="dash-skeleton" data-draw="moves" data-source="tier_moves"></tbody></table></div>
+    </div>
+
+    <div class="card" id="segments-card" data-embeddable>
+      <h2>Drop-off by user segment</h2>
+      <p class="sub">K-Means segments; share with no visit in the next 28 days.</p>
+      <div class="bars dash-skeleton" id="segment-bars" data-draw="segments" data-source="segments"></div>
+    </div>
+
+    <div class="card" id="deciles-card" data-embeddable>
+      <h2>Actual drop-off by predicted-risk decile</h2>
+      <p class="sub">Decile 1 is the tenth of users the model rated riskiest (test period).</p>
+      <div class="bars dash-skeleton" id="decile-bars" data-draw="deciles" data-source="deciles"></div>
+    </div>
+
+    <div class="card" id="features-card" data-embeddable>
+      <h2>Model accuracy by features used</h2>
+      <p class="sub">ROC-AUC on the later test period. 0.5 is a coin flip.</p>
+      <div class="bars dash-skeleton" id="feature-bars" data-draw="features" data-source="feature_sets"></div>
+    </div>
+
+    <div class="card" id="tier-auc-card" data-embeddable>
+      <h2>Accuracy by tier: comments only vs all features</h2>
+      <p class="sub">A comments-only model can't rank voters and lurkers.</p>
+      <div class="scroll"><table id="tier-auc-table" data-source="tier_auc" data-row-key="tier"><thead><tr><th data-field="tier">Tier</th><th data-field="users">Users</th><th data-field="drop_off_pct">Drop-off %</th><th data-field="auc_comments_only">AUC, comments only</th><th data-field="auc_all_features">AUC, all features</th></tr></thead><tbody class="dash-skeleton" data-draw="tierauc"></tbody></table></div>
+    </div>
+
+    <div class="card wide" id="reply-card" data-embeddable>
+      <h2>Does a reply bring new users back?</h2>
+      <p class="sub">Extra percentage points of new users who comment again 3–30 days after a reply to their first comment, with 95% intervals. Fair comparisons shrink the naive gap.</p>
+      <div class="bars dash-skeleton" id="reply-bars" data-draw="reply" data-source="reply_effect"></div>
+    </div>
+
+    <div class="card wide" id="risk-card" data-embeddable>
+      <h2>Highest-risk users</h2>
+      <p class="sub">The 200 users the model rates most likely to stop visiting in the next 28 days. Anonymous IDs.</p>
+      <div class="filters">
+        <select class="dash-select" id="seg-filter" aria-label="Segment" data-draw="segfilter" data-source="at_risk"></select>
+        <select class="dash-select" id="tier-filter" aria-label="Tier" data-draw="tierfilter" data-source="at_risk"></select>
+      </div>
+      <div class="scroll"><table id="risk-table" data-source="at_risk" data-row-key="user_id"><thead><tr><th data-field="user_id">User</th><th data-field="segment">Segment</th><th data-field="tier">Tier</th><th data-field="visit_days_28d">Visit days (28d)</th><th data-field="days_since_last_visit">Days since visit</th><th data-field="comments_28d">Comments (28d)</th><th data-field="dropoff_pct">Drop-off %</th></tr></thead><tbody class="dash-skeleton" data-draw="risk"></tbody></table></div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+dash.calc('kpi', {
+  inputs: ['daily'],
+  title: 'Headline engagement averages',
+  description: 'Average daily and monthly active users over the period, stickiness (avg DAU ÷ avg MAU on days with a full 28-day window) and the share of daily visitors who comment.',
+  fn: (daily) => {
+    const n = (v) => Number(v);
+    const full = daily.filter((r) => r.mau !== null && r.mau !== '' && r.mau !== undefined);
+    const avg = (rows, k) => d3.mean(rows, (r) => n(r[k]));
+    return [{
+      avg_dau: Math.round(avg(daily, 'dau_visit')),
+      avg_mau: Math.round(avg(full, 'mau')),
+      stickiness_pct: Math.round(1000 * d3.mean(full, (r) => n(r.dau_visit) / n(r.mau))) / 10,
+      comment_share_pct: Math.round(1000 * d3.sum(daily, (r) => n(r.dau_comment)) / d3.sum(daily, (r) => n(r.dau_visit))) / 10
+    }];
+  }
+});
+
+const C = dash.colors;
+document.querySelectorAll('.rd .legend i').forEach((i) => { i.style.background = C[Number(i.dataset.c)]; });
+const fmt = d3.format(',');
+const ok = (id) => dash.data(id).status === 'ok';
+const skel = (el, id) => el.classList.toggle('dash-skeleton', dash.data(id).status === 'loading');
+const fail = (el, id, msg) => {
+  const s = dash.data(id).status;
+  if (s === 'error') { el.replaceChildren(Object.assign(document.createElement('p'), {className: 'err', textContent: msg})); return true; }
+  if (s !== 'ok') { el.replaceChildren(); if (el.tagName !== 'TBODY') el.textContent = '—'; return true; }
+  return false;
+};
+const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const mark = (e, src, field, where) => { e.dataset.source = src; e.dataset.field = field; if (where) e.dataset.where = where; return e; };
+const barRow = (label, pct, max, color, valText, src, field, where) => {
+  const row = mk('div', 'bar');
+  row.append(mk('span', '', label));
+  const t = mk('div', 'track'); const f = mk('div', 'fill'); f.style.width = Math.max(0, Math.min(100, 100 * pct / max)) + '%'; f.style.background = color; t.append(f);
+  row.append(t, mark(mk('span', 'val', valText), src, field, where));
+  return row;
+};
+
+dash.draw('kpi', (el) => {
+  const d = dash.data('kpi');
+  if (d.status !== 'ok' || !d.data || !d.data[0]) { el.textContent = '—'; return; }
+  el.classList.remove('dash-skeleton');
+  const v = d.data[0][el.dataset.field];
+  el.textContent = el.dataset.field.endsWith('_pct') ? String(v) : fmt(v);
+});
+dash.draw('auc', (el) => {
+  skel(el, 'feature_sets');
+  const r = ok('feature_sets') && dash.data('feature_sets').data.find((x) => x.features === 'All signals');
+  el.textContent = r ? Number(r.roc_auc).toFixed(3) : '—';
+});
+dash.draw('topdec', (el) => {
+  const r = ok('deciles') && dash.data('deciles').data.find((x) => Number(x.risk_decile) === 1);
+  el.textContent = r ? String(r.drop_off_pct) : '—';
+});
+
+dash.draw('dau', (el) => {
+  skel(el, 'daily');
+  if (fail(el, 'daily', 'Daily engagement data failed to load.')) return;
+  const rows = dash.data('daily').data.map((r) => ({date: d3.utcParse('%Y-%m-%d')(r.date), v: [r.dau_visit, r.dau_vote, r.dau_comment, r.dau_post].map(Number)}));
+  const keys = ['dau_visit', 'dau_vote', 'dau_comment', 'dau_post'], names = ['Visited', 'Voted', 'Commented', 'Posted'];
+  const W = el.clientWidth || 600, H = 260, m = {t: 10, r: 12, b: 26, l: 52};
+  const x = d3.scaleUtc(d3.extent(rows, (r) => r.date), [m.l, W - m.r]);
+  const y = d3.scaleLinear([0, d3.max(rows, (r) => r.v[0]) * 1.08], [H - m.b, m.t]).nice();
+  el.replaceChildren();
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Line chart of daily users who visited, voted, commented and posted, March to June 2008');
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 110))).tickFormat(d3.utcFormat('%b %d'))).call((g) => g.selectAll('line,path').style('stroke', 'var(--cds-chart-axis)'));
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('~s'))).call((g) => g.select('path').remove()).call((g) => g.selectAll('line').attr('x2', W - m.l - m.r).style('stroke', 'var(--cds-chart-grid)'));
+  keys.forEach((k, i) => svg.append('path').datum(rows).attr('fill', 'none').style('stroke', C[i]).attr('stroke-width', 1.8).attr('d', d3.line((r) => x(r.date), (r) => y(r.v[i]))));
+  const tip = mk('div', 'tip'); tip.hidden = true; el.append(tip);
+  const rule = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').style('opacity', 0);
+  svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+    .on('pointermove', (ev) => {
+      const [px] = d3.pointer(ev); const dt = x.invert(px);
+      const r = rows[Math.max(0, Math.min(rows.length - 1, d3.bisector((d) => d.date).center(rows, dt)))];
+      rule.attr('x1', x(r.date)).attr('x2', x(r.date)).style('opacity', 1);
+      tip.replaceChildren(mk('div', '', d3.utcFormat('%a %b %d, %Y')(r.date)), ...names.map((n, i) => mk('div', '', `${n}: ${fmt(r.v[i])}`)));
+      tip.hidden = false;
+      const left = x(r.date) * el.clientWidth / W;
+      tip.style.left = Math.min(el.clientWidth - tip.offsetWidth - 4, left + 10) + 'px'; tip.style.top = '8px';
+    })
+    .on('pointerleave', () => { tip.hidden = true; rule.style('opacity', 0); });
+});
+
+dash.draw('cohorts', (el) => {
+  skel(el, 'cohorts');
+  if (fail(el, 'cohorts', 'Cohort data failed to load.')) return;
+  const rows = dash.data('cohorts').data;
+  const by = d3.group(rows, (r) => r.cohort);
+  el.replaceChildren(...[...by.keys()].sort().map((c) => {
+    const tr = mk('tr'); const first = by.get(c)[0];
+    tr.append(mk('td', '', `${d3.utcFormat('%b %d')(d3.utcParse('%Y-%m-%d')(c))} (${fmt(first.cohort_size)})`));
+    for (let w = 0; w <= 8; w++) {
+      const r = by.get(c).find((x) => Number(x.week) === w);
+      const td = mk('td', '', r ? `${r.retention_pct}%` : '');
+      if (r) {
+        mark(td, 'cohorts', 'retention_pct', `cohort=${c}&week=${w}`);
+        const v = Number(r.retention_pct) / 100;
+        td.style.background = `color-mix(in srgb, ${C[0]} ${Math.round(v * 85)}%, transparent)`;
+      }
+      tr.append(td);
+    }
+    return tr;
+  }));
+});
+
+dash.draw('tiermix', (el) => {
+  skel(el, 'tier_mix');
+  if (fail(el, 'tier_mix', 'Tier data failed to load.')) return;
+  const rows = dash.data('tier_mix').data, order = ['Creator', 'Commenter', 'Voter', 'Lurker'], col = {Creator: C[3], Commenter: C[2], Voter: C[1], Lurker: C[0]};
+  el.replaceChildren(...['Mar', 'Apr', 'May', 'Jun'].map((mo) => {
+    const row = mk('div', 'bar'); row.style.gridTemplateColumns = '3em minmax(0,1fr)';
+    row.append(mk('span', '', mo));
+    const st = mk('div', 'stack');
+    order.forEach((t) => {
+      const r = rows.find((x) => x.month === mo && x.tier === t); if (!r) return;
+      const seg = mark(mk('div'), 'tier_mix', 'share_pct', `month=${mo}&tier=${t}`);
+      seg.style.width = r.share_pct + '%'; seg.style.background = col[t]; seg.title = `${t}: ${r.share_pct}%`;
+      st.append(seg);
+    });
+    row.append(st);
+    const lbl = mk('div', ''); lbl.style.gridColumn = '2'; lbl.style.color = 'var(--color-fg-muted)';
+    lbl.textContent = order.map((t) => { const r = rows.find((x) => x.month === mo && x.tier === t); return r ? `${t} ${r.share_pct}%` : ''; }).join(' · ');
+    const wrap = mk('div'); wrap.append(row, lbl); return wrap;
+  }));
+});
+
+dash.draw('moves', (el) => {
+  skel(el, 'tier_moves');
+  if (fail(el, 'tier_moves', 'Tier movement data failed to load.')) return;
+  const rows = dash.data('tier_moves').data, tiers = ['Creator', 'Commenter', 'Voter', 'Lurker'], to = [...tiers, 'Inactive'];
+  el.replaceChildren(...tiers.map((f) => {
+    const tr = mk('tr'); tr.append(mk('td', '', f));
+    to.forEach((t) => {
+      const r = rows.find((x) => x.from === f && x.to === t);
+      const td = mk('td', '', r ? `${r.share_pct}%` : '');
+      if (r) { mark(td, 'tier_moves', 'share_pct', `from=${f}&to=${t}`); if (f === t) td.style.fontWeight = '600'; if (t === 'Inactive') td.style.color = 'var(--color-bad)'; }
+      tr.append(td);
+    });
+    return tr;
+  }));
+});
+
+dash.draw('segments', (el) => {
+  skel(el, 'segments');
+  if (fail(el, 'segments', 'Segment data failed to load.')) return;
+  const rows = dash.data('segments').data;
+  el.replaceChildren(...rows.map((r) => {
+    const wrap = mk('div');
+    wrap.append(barRow(r.segment, Number(r.drop_off_pct), 100, Number(r.drop_off_pct) > 50 ? 'var(--cds-chart-status-critical)' : C[0], `${r.drop_off_pct}%`, 'segments', 'drop_off_pct', `segment=${r.segment}`));
+    const s = mk('div', '', ''); s.style.fontSize = 'var(--cds-font-size-caption)'; s.style.color = 'var(--color-fg-muted)'; s.style.paddingLeft = '0';
+    s.append(document.createTextNode(`${fmt(r.users)} users (`), mark(mk('span', '', String(r.share_of_users_pct)), 'segments', 'share_of_users_pct', `segment=${r.segment}`), document.createTextNode(`%), median ${r.median_visit_days_28d} visit days, ${r.avg_comments_28d} comments a month`));
+    wrap.append(s); return wrap;
+  }));
+});
+
+dash.draw('deciles', (el) => {
+  skel(el, 'deciles');
+  if (fail(el, 'deciles', 'Decile data failed to load.')) return;
+  const rows = dash.data('deciles').data.slice().sort((a, b) => a.risk_decile - b.risk_decile);
+  el.replaceChildren(...rows.map((r) => barRow(`Decile ${r.risk_decile}`, Number(r.drop_off_pct), 100, Number(r.risk_decile) <= 2 ? 'var(--cds-chart-status-critical)' : C[0], `${r.drop_off_pct}%`, 'deciles', 'drop_off_pct', `risk_decile=${r.risk_decile}`)));
+});
+
+dash.draw('features', (el) => {
+  skel(el, 'feature_sets');
+  if (fail(el, 'feature_sets', 'Model results failed to load.')) return;
+  const rows = dash.data('feature_sets').data;
+  el.replaceChildren(...rows.map((r) => barRow(r.features, Number(r.roc_auc) - 0.5, 0.5, r.features === 'All signals' ? C[0] : 'var(--cds-chart-muted)', Number(r.roc_auc).toFixed(3), 'feature_sets', 'roc_auc', `features=${r.features}`)));
+});
+
+dash.draw('tierauc', (el) => {
+  skel(el, 'tier_auc');
+  if (fail(el, 'tier_auc', 'Tier accuracy failed to load.')) return;
+  el.replaceChildren(...dash.data('tier_auc').data.map((r) => {
+    const tr = mk('tr');
+    [r.tier, fmt(r.users), r.drop_off_pct, Number(r.auc_comments_only).toFixed(2), Number(r.auc_all_features).toFixed(2)].forEach((v, i) => {
+      const td = mk('td', '', String(v)); if (i === 3 && Number(r.auc_comments_only) < 0.6) td.style.color = 'var(--color-bad)'; tr.append(td);
+    });
+    return tr;
+  }));
+});
+
+dash.draw('reply', (el) => {
+  skel(el, 'reply_effect');
+  if (fail(el, 'reply_effect', 'Reply analysis failed to load.')) return;
+  const rows = dash.data('reply_effect').data;
+  const max = d3.max(rows, (r) => Math.max(Number(r.effect_pp), r.ci_high_pp === null ? 0 : Number(r.ci_high_pp))) * 1.1;
+  el.replaceChildren(...rows.map((r) => {
+    const row = barRow(r.method, Number(r.effect_pp), max, r.method.startsWith('Naive') ? 'var(--cds-chart-muted)' : C[0], `+${r.effect_pp} pts`, 'reply_effect', 'effect_pp', `method=${r.method}`);
+    if (r.ci_low_pp !== null) {
+      const ci = mk('div'); ci.style.position = 'absolute'; ci.style.top = '6px'; ci.style.height = '2px'; ci.style.background = 'var(--color-fg)';
+      ci.style.left = (100 * Number(r.ci_low_pp) / max) + '%'; ci.style.width = (100 * (Number(r.ci_high_pp) - Number(r.ci_low_pp)) / max) + '%';
+      row.querySelector('.track').append(ci);
+      row.lastChild.textContent = `+${r.effect_pp} pts (${r.ci_low_pp} to ${r.ci_high_pp})`;
+    }
+    return row;
+  }));
+});
+
+window.rdRisk = window.rdRisk || {seg: '', tier: ''};
+const filterDraw = (name, key, label) => dash.draw(name, (sel) => {
+  const vals = ok('at_risk') ? [...new Set(dash.data('at_risk').data.map((r) => r[key]))].sort() : [];
+  sel.replaceChildren(new Option(label, ''), ...vals.map((v) => new Option(v, v)));
+  sel.value = window.rdRisk[key === 'segment' ? 'seg' : 'tier'];
+  sel.onchange = () => { window.rdRisk[key === 'segment' ? 'seg' : 'tier'] = sel.value; dash.draw('risk'); };
+});
+filterDraw('segfilter', 'segment', 'All segments');
+filterDraw('tierfilter', 'tier', 'All tiers');
+
+dash.draw('risk', (el) => {
+  skel(el, 'at_risk');
+  if (fail(el, 'at_risk', 'User scores failed to load.')) return;
+  const f = window.rdRisk;
+  const rows = dash.data('at_risk').data.filter((r) => (!f.seg || r.segment === f.seg) && (!f.tier || r.tier === f.tier));
+  el.replaceChildren(...rows.map((r) => {
+    const tr = mk('tr');
+    [r.user_id, r.segment, r.tier, r.visit_days_28d, r.days_since_last_visit, r.comments_28d, r.dropoff_pct].forEach((v) => tr.append(mk('td', '', String(v))));
+    return tr;
+  }));
+});
+}
+</script>

@@ -1,0 +1,380 @@
+{
+  "data_quality": {
+    "rows_per_file": {
+      "comments_2008-03_000.parquet": 463728,
+      "comments_2008-04_000.parquet": 468317,
+      "comments_2008-05_000.parquet": 500000,
+      "comments_2008-05_001.parquet": 36380,
+      "comments_2008-06_000.parquet": 500000,
+      "comments_2008-06_001.parquet": 77684
+    },
+    "months_found": [
+      "2008-03",
+      "2008-04",
+      "2008-05",
+      "2008-06"
+    ],
+    "all_expected_months_present": true,
+    "days_with_data": 122,
+    "expected_days": 122,
+    "comments_per_day_min_max": [
+      10711,
+      22922
+    ],
+    "total_comments": 2046109,
+    "duplicate_comment_ids": 0,
+    "null_id": 0,
+    "null_author": 0,
+    "null_subreddit": 0,
+    "null_created_at": 0,
+    "null_link_id": 0,
+    "null_parent_id": 0,
+    "null_score": 0,
+    "deleted_author_share": 0.3226,
+    "deleted_body_share": 0.1423,
+    "created_at_mismatch_with_created_utc": 0,
+    "outside_window": 0,
+    "reply_share": 0.5792,
+    "authors_over_150_comments_in_a_day": 1,
+    "score_range": [
+      -284,
+      1836
+    ],
+    "combined_table": {
+      "users": 167469,
+      "commenters": 39202,
+      "lurkers": 128267,
+      "user_day_rows": 2310210,
+      "duplicate_user_days": 0,
+      "negative_values": 0,
+      "votes_given_more_than_posts_viewed": 0,
+      "days_outside_window": 0,
+      "comments_in_table_equal_comments_from_known_authors": true
+    },
+    "simulation_assumptions": {
+      "lurkers_per_commenter": 4,
+      "latent_engagement": "each user has a hidden engagement level e in [0, 1] that drives all of their behavior",
+      "lurker_engagement_beta": [
+        1.5,
+        4.0
+      ],
+      "commenter_engagement": "2 x (real comment days / days in active span) + noise, clipped to [0.05, 0.95]",
+      "daily_visit_prob": "lurkers 0.03 + 0.5e; commenters 0.10 + 0.6e on non-comment days",
+      "lifetime_after_start_days": "lurkers exponential(mean 25 + 200e)",
+      "commenter_visits_after_last_comment_days": "exponential(mean 5 + 40e); commenters active in the last 28 days are assumed still around at the end",
+      "activity_tapers_before_leaving": "visit probability falls to 40% of normal over a user's last 21 days (only if they leave inside the window)",
+      "lurker_share_starting_before_window": 0.45,
+      "sessions_per_visit_day": "1 + Poisson(0.3 + 1.2e)",
+      "post_views_per_session": "Poisson(8 + 10e)",
+      "never_vote_prob": "lurkers 0.7 - 0.6e; commenters 0.3 - 0.25e",
+      "vote_rate_per_view": "Beta(1, 12) x (0.5 + 2e)",
+      "post_prob_per_comment_day": "0.02 + 0.06 x (1 - reply share)",
+      "lurker_post_prob_per_visit_day": 0.001,
+      "subreddit_join_prob_per_visit_day": "0.003 + 0.03e",
+      "post_score": "lognormal(mean log 1.5, sd 1.2)"
+    }
+  },
+  "metrics_engagement": {
+    "note": "Active = visited at least once that day.",
+    "avg_dau": 18936.0,
+    "avg_wau": 59524.0,
+    "avg_mau": 89344.0,
+    "avg_stickiness_dau_mau": 0.2163,
+    "avg_dau_by_definition": {
+      "dau_visit": 18936.0,
+      "dau_vote": 8855.0,
+      "dau_comment": 3571.0,
+      "dau_post": 185.0
+    },
+    "share_of_daily_visitors_who_comment": 0.1886,
+    "avg_sessions_per_visitor_day": 1.87,
+    "avg_post_views_per_visitor_day": 24.63,
+    "weekday_vs_weekend_dau": 1.032,
+    "cohort_sizes": {
+      "2": 9835,
+      "3": 7502,
+      "4": 6475,
+      "5": 5909,
+      "6": 5863,
+      "7": 5707,
+      "8": 5635,
+      "9": 5610,
+      "10": 5604,
+      "11": 5720,
+      "12": 5853,
+      "13": 5972,
+      "14": 5765
+    },
+    "avg_retention_by_week": {
+      "0": 1.0,
+      "1": 0.6722,
+      "2": 0.6104,
+      "3": 0.5463,
+      "4": 0.4938,
+      "5": 0.4488,
+      "6": 0.4129,
+      "7": 0.3809,
+      "8": 0.3541
+    }
+  },
+  "metrics_tiers": {
+    "users": {
+      "commenters": 39202,
+      "lurkers": 128267
+    },
+    "tier_mix_by_month": {
+      "Mar": {
+        "Creator": 0.045,
+        "Commenter": 0.1614,
+        "Voter": 0.3087,
+        "Lurker": 0.4848
+      },
+      "Apr": {
+        "Creator": 0.0445,
+        "Commenter": 0.1633,
+        "Voter": 0.3279,
+        "Lurker": 0.4644
+      },
+      "May": {
+        "Creator": 0.0494,
+        "Commenter": 0.182,
+        "Voter": 0.3276,
+        "Lurker": 0.441
+      },
+      "Jun": {
+        "Creator": 0.0568,
+        "Commenter": 0.1989,
+        "Voter": 0.3185,
+        "Lurker": 0.4258
+      }
+    },
+    "tier_transition_avg_apr_may_jun": {
+      "Creator": {
+        "Creator": 0.3109,
+        "Commenter": 0.483,
+        "Voter": 0.0723,
+        "Lurker": 0.0538,
+        "Inactive": 0.08
+      },
+      "Commenter": {
+        "Creator": 0.145,
+        "Commenter": 0.4708,
+        "Voter": 0.0965,
+        "Lurker": 0.0578,
+        "Inactive": 0.2299
+      },
+      "Voter": {
+        "Creator": 0.0111,
+        "Commenter": 0.0489,
+        "Voter": 0.6313,
+        "Lurker": 0.0593,
+        "Inactive": 0.2494
+      },
+      "Lurker": {
+        "Creator": 0.0067,
+        "Commenter": 0.0277,
+        "Voter": 0.0397,
+        "Lurker": 0.5832,
+        "Inactive": 0.3428
+      }
+    }
+  },
+  "metrics_model": {
+    "note": "All users who visited in the 28 days before the snapshot.",
+    "label": "dropped_off = no visit in the next 28 days",
+    "train_users": 89477,
+    "test_users": 88841,
+    "train_drop_rate": 0.2664,
+    "test_drop_rate": 0.2626,
+    "feature_set_comparison": {
+      "Comments only": {
+        "roc_auc": 0.6017,
+        "pr_auc": 0.3307
+      },
+      "Visits only": {
+        "roc_auc": 0.8696,
+        "pr_auc": 0.7347
+      },
+      "Visits + views + votes": {
+        "roc_auc": 0.8713,
+        "pr_auc": 0.7402
+      },
+      "All signals": {
+        "roc_auc": 0.8793,
+        "pr_auc": 0.7577
+      },
+      "All signals (logistic regression)": {
+        "roc_auc": 0.8652,
+        "pr_auc": 0.724
+      }
+    },
+    "by_tier": {
+      "Creator": {
+        "users": 4053,
+        "drop_rate": 0.0777,
+        "auc_all_signals": 0.9616,
+        "auc_comments_only": 0.9049
+      },
+      "Commenter": {
+        "users": 15409,
+        "drop_rate": 0.2199,
+        "auc_all_signals": 0.9274,
+        "auc_comments_only": 0.8247
+      },
+      "Voter": {
+        "users": 29460,
+        "drop_rate": 0.2288,
+        "auc_all_signals": 0.8756,
+        "auc_comments_only": 0.5082
+      },
+      "Lurker": {
+        "users": 39919,
+        "drop_rate": 0.3228,
+        "auc_all_signals": 0.8457,
+        "auc_comments_only": 0.5049
+      }
+    },
+    "segments": [
+      {
+        "segment": "Contributors",
+        "users": 3991,
+        "median_visit_days_28d": 17.0,
+        "median_days_since_last_visit": 0.0,
+        "median_views_per_session": 14.2963,
+        "median_votes_per_view": 0.0649,
+        "avg_comments_28d": 38.9055,
+        "drop_off_rate": 0.0654,
+        "share_of_users": 0.0449
+      },
+      {
+        "segment": "Engaged regulars",
+        "users": 11950,
+        "median_visit_days_28d": 11.0,
+        "median_days_since_last_visit": 1.0,
+        "median_views_per_session": 13.4641,
+        "median_votes_per_view": 0.1759,
+        "avg_comments_28d": 12.8768,
+        "drop_off_rate": 0.0841,
+        "share_of_users": 0.1345
+      },
+      {
+        "segment": "Casual readers",
+        "users": 51433,
+        "median_visit_days_28d": 5.0,
+        "median_days_since_last_visit": 2.0,
+        "median_views_per_session": 11.3333,
+        "median_votes_per_view": 0.0,
+        "avg_comments_28d": 0.2365,
+        "drop_off_rate": 0.1503,
+        "share_of_users": 0.5789
+      },
+      {
+        "segment": "Fading users",
+        "users": 21467,
+        "median_visit_days_28d": 2.0,
+        "median_days_since_last_visit": 16.0,
+        "median_views_per_session": 10.0,
+        "median_votes_per_view": 0.0,
+        "avg_comments_28d": 0.1209,
+        "drop_off_rate": 0.6678,
+        "share_of_users": 0.2416
+      }
+    ],
+    "top_decile_drop_rate": 0.8841,
+    "bottom_decile_drop_rate": 0.0048,
+    "top_drivers": [
+      {
+        "feature": "days_since_last_visit",
+        "mean_abs_shap": 0.9625
+      },
+      {
+        "feature": "visit_days_7d",
+        "mean_abs_shap": 0.4105
+      },
+      {
+        "feature": "visit_days_28d",
+        "mean_abs_shap": 0.3005
+      },
+      {
+        "feature": "visit_trend_14d",
+        "mean_abs_shap": 0.1907
+      },
+      {
+        "feature": "days_since_last_comment",
+        "mean_abs_shap": 0.1447
+      },
+      {
+        "feature": "comments_56d",
+        "mean_abs_shap": 0.137
+      },
+      {
+        "feature": "post_views_28d",
+        "mean_abs_shap": 0.1349
+      },
+      {
+        "feature": "views_per_session",
+        "mean_abs_shap": 0.1204
+      }
+    ]
+  },
+  "metrics_reply_effect": {
+    "new_users_analyzed": 19308,
+    "share_whose_first_comment_got_a_reply_48h": 0.3568,
+    "return_rate_got_reply": 0.4528,
+    "return_rate_no_reply": 0.3812,
+    "naive_difference_pp": 7.16,
+    "regression_adjusted_effect_pp": 3.44,
+    "regression_ci95_pp": [
+      1.92,
+      4.96
+    ],
+    "matched_effect_pp": 1.7,
+    "matched_ci95_pp": [
+      0.07,
+      3.42
+    ],
+    "matched_pairs": 6868,
+    "balance_smd": {
+      "log_len": {
+        "before": 0.269,
+        "after": -0.004
+      },
+      "score_c": {
+        "before": 0.526,
+        "after": 0.088
+      },
+      "log_day1": {
+        "before": 0.287,
+        "after": -0.062
+      },
+      "is_reply": {
+        "before": 0.441,
+        "after": -0.096
+      }
+    },
+    "relative_lift_matched": 0.0391,
+    "return_rate_by_replies_received": {
+      "0": {
+        "return_rate": 0.3812,
+        "users": 12418
+      },
+      "1": {
+        "return_rate": 0.4466,
+        "users": 4700
+      },
+      "2": {
+        "return_rate": 0.4488,
+        "users": 1288
+      },
+      "3+": {
+        "return_rate": 0.4911,
+        "users": 902
+      }
+    },
+    "ab_test_sample_size_per_arm": {
+      "+1 pp": 37211,
+      "+2 pp": 9346,
+      "+3 pp": 4172
+    }
+  }
+}

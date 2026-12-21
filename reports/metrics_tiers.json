@@ -1,0 +1,62 @@
+{
+  "users": {
+    "commenters": 39202,
+    "lurkers": 128267
+  },
+  "tier_mix_by_month": {
+    "Mar": {
+      "Creator": 0.045,
+      "Commenter": 0.1614,
+      "Voter": 0.3087,
+      "Lurker": 0.4848
+    },
+    "Apr": {
+      "Creator": 0.0445,
+      "Commenter": 0.1633,
+      "Voter": 0.3279,
+      "Lurker": 0.4644
+    },
+    "May": {
+      "Creator": 0.0494,
+      "Commenter": 0.182,
+      "Voter": 0.3276,
+      "Lurker": 0.441
+    },
+    "Jun": {
+      "Creator": 0.0568,
+      "Commenter": 0.1989,
+      "Voter": 0.3185,
+      "Lurker": 0.4258
+    }
+  },
+  "tier_transition_avg_apr_may_jun": {
+    "Creator": {
+      "Creator": 0.3109,
+      "Commenter": 0.483,
+      "Voter": 0.0723,
+      "Lurker": 0.0538,
+      "Inactive": 0.08
+    },
+    "Commenter": {
+      "Creator": 0.145,
+      "Commenter": 0.4708,
+      "Voter": 0.0965,
+      "Lurker": 0.0578,
+      "Inactive": 0.2299
+    },
+    "Voter": {
+      "Creator": 0.0111,
+      "Commenter": 0.0489,
+      "Voter": 0.6313,
+      "Lurker": 0.0593,
+      "Inactive": 0.2494
+    },
+    "Lurker": {
+      "Creator": 0.0067,
+      "Commenter": 0.0277,
+      "Voter": 0.0397,
+      "Lurker": 0.5832,
+      "Inactive": 0.3428
+    }
+  }
+}

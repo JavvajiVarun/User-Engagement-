@@ -1,0 +1,75 @@
+{
+  "rows_per_file": {
+    "comments_2008-03_000.parquet": 463728,
+    "comments_2008-04_000.parquet": 468317,
+    "comments_2008-05_000.parquet": 500000,
+    "comments_2008-05_001.parquet": 36380,
+    "comments_2008-06_000.parquet": 500000,
+    "comments_2008-06_001.parquet": 77684
+  },
+  "months_found": [
+    "2008-03",
+    "2008-04",
+    "2008-05",
+    "2008-06"
+  ],
+  "all_expected_months_present": true,
+  "days_with_data": 122,
+  "expected_days": 122,
+  "comments_per_day_min_max": [
+    10711,
+    22922
+  ],
+  "total_comments": 2046109,
+  "duplicate_comment_ids": 0,
+  "null_id": 0,
+  "null_author": 0,
+  "null_subreddit": 0,
+  "null_created_at": 0,
+  "null_link_id": 0,
+  "null_parent_id": 0,
+  "null_score": 0,
+  "deleted_author_share": 0.3226,
+  "deleted_body_share": 0.1423,
+  "created_at_mismatch_with_created_utc": 0,
+  "outside_window": 0,
+  "reply_share": 0.5792,
+  "authors_over_150_comments_in_a_day": 1,
+  "score_range": [
+    -284,
+    1836
+  ],
+  "combined_table": {
+    "users": 167469,
+    "commenters": 39202,
+    "lurkers": 128267,
+    "user_day_rows": 2310210,
+    "duplicate_user_days": 0,
+    "negative_values": 0,
+    "votes_given_more_than_posts_viewed": 0,
+    "days_outside_window": 0,
+    "comments_in_table_equal_comments_from_known_authors": true
+  },
+  "simulation_assumptions": {
+    "lurkers_per_commenter": 4,
+    "latent_engagement": "each user has a hidden engagement level e in [0, 1] that drives all of their behavior",
+    "lurker_engagement_beta": [
+      1.5,
+      4.0
+    ],
+    "commenter_engagement": "2 x (real comment days / days in active span) + noise, clipped to [0.05, 0.95]",
+    "daily_visit_prob": "lurkers 0.03 + 0.5e; commenters 0.10 + 0.6e on non-comment days",
+    "lifetime_after_start_days": "lurkers exponential(mean 25 + 200e)",
+    "commenter_visits_after_last_comment_days": "exponential(mean 5 + 40e); commenters active in the last 28 days are assumed still around at the end",
+    "activity_tapers_before_leaving": "visit probability falls to 40% of normal over a user's last 21 days (only if they leave inside the window)",
+    "lurker_share_starting_before_window": 0.45,
+    "sessions_per_visit_day": "1 + Poisson(0.3 + 1.2e)",
+    "post_views_per_session": "Poisson(8 + 10e)",
+    "never_vote_prob": "lurkers 0.7 - 0.6e; commenters 0.3 - 0.25e",
+    "vote_rate_per_view": "Beta(1, 12) x (0.5 + 2e)",
+    "post_prob_per_comment_day": "0.02 + 0.06 x (1 - reply share)",
+    "lurker_post_prob_per_visit_day": 0.001,
+    "subreddit_join_prob_per_visit_day": "0.003 + 0.03e",
+    "post_score": "lognormal(mean log 1.5, sd 1.2)"
+  }
+}

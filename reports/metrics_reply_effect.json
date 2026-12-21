@@ -1,0 +1,60 @@
+{
+  "new_users_analyzed": 19308,
+  "share_whose_first_comment_got_a_reply_48h": 0.3568,
+  "return_rate_got_reply": 0.4528,
+  "return_rate_no_reply": 0.3812,
+  "naive_difference_pp": 7.16,
+  "regression_adjusted_effect_pp": 3.44,
+  "regression_ci95_pp": [
+    1.92,
+    4.96
+  ],
+  "matched_effect_pp": 1.7,
+  "matched_ci95_pp": [
+    0.07,
+    3.42
+  ],
+  "matched_pairs": 6868,
+  "balance_smd": {
+    "log_len": {
+      "before": 0.269,
+      "after": -0.004
+    },
+    "score_c": {
+      "before": 0.526,
+      "after": 0.088
+    },
+    "log_day1": {
+      "before": 0.287,
+      "after": -0.062
+    },
+    "is_reply": {
+      "before": 0.441,
+      "after": -0.096
+    }
+  },
+  "relative_lift_matched": 0.0391,
+  "return_rate_by_replies_received": {
+    "0": {
+      "return_rate": 0.3812,
+      "users": 12418
+    },
+    "1": {
+      "return_rate": 0.4466,
+      "users": 4700
+    },
+    "2": {
+      "return_rate": 0.4488,
+      "users": 1288
+    },
+    "3+": {
+      "return_rate": 0.4911,
+      "users": 902
+    }
+  },
+  "ab_test_sample_size_per_arm": {
+    "+1 pp": 37211,
+    "+2 pp": 9346,
+    "+3 pp": 4172
+  }
+}

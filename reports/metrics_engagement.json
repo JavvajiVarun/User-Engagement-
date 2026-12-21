@@ -1,0 +1,43 @@
+{
+  "note": "Active = visited at least once that day.",
+  "avg_dau": 18936.0,
+  "avg_wau": 59524.0,
+  "avg_mau": 89344.0,
+  "avg_stickiness_dau_mau": 0.2163,
+  "avg_dau_by_definition": {
+    "dau_visit": 18936.0,
+    "dau_vote": 8855.0,
+    "dau_comment": 3571.0,
+    "dau_post": 185.0
+  },
+  "share_of_daily_visitors_who_comment": 0.1886,
+  "avg_sessions_per_visitor_day": 1.87,
+  "avg_post_views_per_visitor_day": 24.63,
+  "weekday_vs_weekend_dau": 1.032,
+  "cohort_sizes": {
+    "2": 9835,
+    "3": 7502,
+    "4": 6475,
+    "5": 5909,
+    "6": 5863,
+    "7": 5707,
+    "8": 5635,
+    "9": 5610,
+    "10": 5604,
+    "11": 5720,
+    "12": 5853,
+    "13": 5972,
+    "14": 5765
+  },
+  "avg_retention_by_week": {
+    "0": 1.0,
+    "1": 0.6722,
+    "2": 0.6104,
+    "3": 0.5463,
+    "4": 0.4938,
+    "5": 0.4488,
+    "6": 0.4129,
+    "7": 0.3809,
+    "8": 0.3541
+  }
+}
